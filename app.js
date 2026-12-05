@@ -79,12 +79,15 @@
 
     if (round.id === "order-up") {
       const chips = q.items
-        .map((item) => `<span class="order-chip">${escapeHtml(item)}</span>`)
+        .map((item, idx) => {
+          const letter = String.fromCharCode(65 + idx);
+          return `<span class="order-chip"><span class="order-letter">${letter}</span><span>${escapeHtml(item)}</span></span>`;
+        })
         .join("");
       bodyHtml = `
         <h2 class="q-prompt">${escapeHtml(q.prompt)}</h2>
         <div class="order-chips">${chips}</div>
-        <p class="q-instruction">Arrange these items in the correct order.</p>
+        <p class="q-instruction">Arrange these items in the correct order using their letters.</p>
       `;
     } else if (round.id === "real-or-fake") {
       bodyHtml = `
