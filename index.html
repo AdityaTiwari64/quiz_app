@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Uptime Ultimatum — SamVITya '26</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Bar (visible in stage mode and home) -->
+    <header class="topbar no-print">
+      <div class="topbar-left">
+        <button id="btn-home" class="icon-btn" title="Home (Esc)">
+          <img src="event-title-art.png" alt="The Uptime Ultimatum" class="topbar-logo" />
+          <span class="brand-title">THE UPTIME ULTIMATUM</span>
+        </button>
+        <span id="round-badge" class="round-badge hidden"></span>
+      </div>
+
+      <div class="topbar-center">
+        <span id="page-indicator" class="page-indicator hidden"></span>
+      </div>
+
+      <div class="topbar-right">
+        <div id="timer-widget" class="timer-widget hidden">
+          <span id="timer-display" class="timer-display">00:30</span>
+          <button id="btn-timer-toggle" class="btn-small" title="Start / Pause Timer (T)">Start</button>
+          <button id="btn-timer-reset" class="btn-small btn-ghost" title="Reset Timer (R)">Reset</button>
+        </div>
+        <button id="btn-print" class="btn-small btn-ghost" title="Print / Save PDF (1 Question per Page)">Print Pages</button>
+        <button id="btn-fullscreen" class="btn-small btn-ghost" title="Toggle Fullscreen (F)">Fullscreen</button>
+      </div>
+    </header>
+
+    <!-- Home / Round Selection Screen -->
+    <main id="home-view" class="home-view no-print">
+      <div class="organizers-bar" aria-label="Organizers and Partners">
+        <img src="organizer-vit.png" alt="VIT Bhopal" class="org-logo" />
+        <img src="organizer-office.png" alt="Office of Students' Welfare, VIT Bhopal University" class="org-logo org-logo-wide" />
+        <img src="organizer-cisco.png" alt="Cisco Community VITB" class="org-logo" />
+        <img src="organizer-samvit.png" alt="SamVITya" class="org-logo" />
+      </div>
+
+      <section class="hero">
+        <div class="hero-stage">
+          <img src="pixel-boy.png" alt="" class="hero-mascot hero-mascot-left" aria-hidden="true" />
+          <div class="hero-center">
+            <img src="event-title-art.png" alt="The Uptime Ultimatum — 7200 Seconds, Keep Your Brain Online" class="hero-logo" />
+            <p class="hero-subtitle">SamVITya '26 &bull; Interactive Stage Game &bull; One Question Per Page</p>
+          </div>
+          <img src="pixel-girl.png" alt="" class="hero-mascot hero-mascot-right" aria-hidden="true" />
+        </div>
+      </section>
+
+      <section class="rounds-grid" id="rounds-grid"></section>
+
+      <section class="minigames-section">
+        <div class="minigames-layout">
+          <div class="wheel-spotlight">
+            <img src="arcade-wheel.png" alt="Outsmart. Outplay. Outlast. Arcade Wheel" class="wheel-art" />
+          </div>
+          <div class="minigames-content">
+            <h2 class="section-heading">Featured Mini Games</h2>
+            <div class="minigames-grid" id="minigames-grid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Single-Question Stage Page View -->
+    <main id="stage-view" class="stage-view hidden no-print">
+      <div class="question-stage" id="question-stage">
+        <!-- Rendered dynamically: strictly one question per page -->
+      </div>
+
+      <footer class="stage-footer">
+        <button id="btn-prev" class="nav-btn">
+          <span>&larr; Previous</span>
+        </button>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <button id="btn-next" class="nav-btn nav-btn-primary">
+          <span>Next &rarr;</span>
+        </button>
+      </footer>
+    </main>
+
+    <!-- Print-only container: 1 question per page -->
+    <section id="print-view" class="print-only"></section>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
